@@ -27,7 +27,7 @@ The demo opens only from an invitation link, which I share on request. See [Depl
 | Vector store | ChromaDB | cosine similarity |
 | Keyword search | BM25 (`rank_bm25`) | |
 | Embeddings | Voyage AI | `voyage-4` (switched from Qwen `qwen3.7-text-embedding` when its free quota ran out) |
-| LLM | Qwen via DashScope | `qwen3.8-flash` |
+| LLM | Qwen via DashScope | `qwen4-max` (switched from `qwen3.8-flash` when its free quota ran out) |
 | OCR | Tesseract | used only for pages with no text |
 | Backend | FastAPI | |
 | Frontend | React, Tailwind CSS, Vite | |
@@ -199,7 +199,7 @@ Invitation links:
 
 ## Performance
 
-Measured on the earlier Render deployment with one document (details, method and per-question tables: [latency_report.md](evaluation/results/latency_report.md)):
+Measured on the earlier Render deployment with one document, using `qwen3.8-flash` (details, method and per-question tables: [latency_report.md](evaluation/results/latency_report.md)). These figures have not been re-measured with `qwen4-max`:
 
 | | Original (3 questions) | Now (15 questions) |
 |---|---|---|

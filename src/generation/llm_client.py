@@ -23,10 +23,10 @@ JOB_SETTINGS = {
 def get_llm(job: str = "answer") -> ChatOpenAI:
     settings = JOB_SETTINGS[job]
 
-    # connect to qwen3.8-flash through the openai-compatible route
+    # connect to qwen4-max through the openai-compatible route
     # use this route because the native dashscope sdk gives a 400 error on this endpoint
     return ChatOpenAI(
-        model="qwen3.8-flash",
+        model="qwen4-max",
         api_key=os.getenv("DASHSCOPE_API_KEY"),
         base_url=os.getenv("DASHSCOPE_OPENAI_BASE_URL"),
         # cap the total output, thinking tokens included, so the reply is never cut short by thinking
